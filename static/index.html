@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speech to Text</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Speech to Text</h1>
+    <p class="muted">Speak in English, Hindi, or a mix of both. Text appears as you talk and can be saved to the database.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="rec-title">
+      <h2 id="rec-title">Live transcription</h2>
+
+      <div class="row">
+        <label for="lang">Language</label>
+        <select id="lang">
+          <option value="en-IN" selected>English (India) – also handles Hinglish</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="en-US">English (US)</option>
+        </select>
+        <button id="toggle" class="primary">Start recording</button>
+        <span id="status" class="muted" role="status" aria-live="polite">Idle</span>
+      </div>
+
+      <div id="transcript" class="transcript" aria-live="polite">
+        <span id="final"></span><span id="interim" class="interim"></span>
+        <p id="placeholder" class="muted">Your words will appear here.</p>
+      </div>
+
+      <div class="row">
+        <button id="save">Save transcription</button>
+        <button id="speak">Read aloud</button>
+        <button id="clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="dash-title">
+      <div class="row between">
+        <h2 id="dash-title">Dashboard</h2>
+        <form id="search-form" class="row">
+          <input id="search" type="search" placeholder="Search text…" aria-label="Search transcriptions" />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Text</th>
+            <th>Language</th>
+            <th>Source</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="muted" hidden>No transcriptions yet.</p>
+
+      <div class="row between">
+        <span id="count" class="muted"></span>
+        <div class="row">
+          <button id="prev">Previous</button>
+          <button id="next">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" method="dialog">
+      <h2 id="edit-title">Edit transcription</h2>
+      <label for="edit-text">Text</label>
+      <textarea id="edit-text" rows="6" required></textarea>
+      <label for="edit-lang">Language</label>
+      <input id="edit-lang" type="text" maxlength="32" />
+      <div class="row end">
+        <button type="button" id="edit-cancel">Cancel</button>
+        <button type="submit" class="primary">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

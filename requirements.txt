@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+pydantic>=2.6
+# Drivers: pick the one matching your DATABASE_URL (both are included so either works)
+psycopg2-binary>=2.9
+pymysql>=1.1
